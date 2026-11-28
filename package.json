@@ -6,7 +6,10 @@
   "type": "module",
   "license": "MIT",
   "author": "Sparsh Khanal",
-  "repository": { "type": "git", "url": "https://github.com/Sparsh-khanal75/mindspace.git" },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Sparsh-khanal75/mindspace.git"
+  },
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
@@ -24,6 +27,7 @@
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "jsdom": "^31.0.1",
     "typescript": "^5.9.3",
     "vite": "^8.4.0",
