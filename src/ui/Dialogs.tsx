@@ -3,6 +3,20 @@ import { search } from "../core/search";
 import { SHORTCUTS } from "./shortcuts";
 import type { Snapshot, Workspace } from "./workspace";
 
+/** Wrap the first case-insensitive match of `query` in <mark>. */
+function Highlight({ text, query }: { text: string; query: string }) {
+  const q = query.trim().toLowerCase();
+  const i = q ? text.toLowerCase().indexOf(q) : -1;
+  if (i < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, i)}
+      <mark>{text.slice(i, i + q.length)}</mark>
+      {text.slice(i + q.length)}
+    </>
+  );
+}
+
 export function SearchPalette({ ws, snap, onClose }: { ws: Workspace; snap: Snapshot; onClose: () => void }) {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
@@ -43,7 +57,7 @@ export function SearchPalette({ ws, snap, onClose }: { ws: Workspace; snap: Snap
           {query && !hits.length && <div style={{ padding: "10px 16px", color: "var(--dim)" }}>No matches</div>}
           {hits.map((h, i) => (
             <button key={h.id} className={`result ${i === active ? "active" : ""}`} onMouseEnter={() => setActive(i)} onClick={() => choose(i)}>
-              {h.text}
+              <Highlight text={h.text} query={query} />
               {h.inNote && <span style={{ color: "var(--accent-2)" }}> · in note</span>}
               <small>{h.path.slice(0, -1).join(" › ") || "Central idea"}</small>
             </button>

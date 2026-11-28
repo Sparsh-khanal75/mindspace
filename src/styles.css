@@ -502,9 +502,21 @@ kbd {
   cursor: pointer;
   border-bottom: 1px solid var(--line);
 }
+.result {
+  border-left: 3px solid transparent;
+}
 .result.active,
 .result:hover {
   background: var(--panel-2);
+}
+.result.active {
+  border-left-color: var(--accent);
+}
+.result mark {
+  background: rgba(129, 140, 248, 0.28);
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
 }
 .result small {
   display: block;
