@@ -23,6 +23,22 @@ export function fromOutline(title: string, items: OutlineItem[], rootNote?: stri
   return map;
 }
 
+/** Insert outline items as children of `parentId`. Returns the new map and the first new id. */
+export function addOutline(map: MindMap, parentId: NodeId, items: OutlineItem[]): { map: MindMap; first: NodeId | null } {
+  let first: NodeId | null = null;
+  const add = (pid: NodeId, list: OutlineItem[]) => {
+    for (const item of list) {
+      const r = addChild(map, pid, item.text);
+      map = r.map;
+      first ??= r.id;
+      if (item.note) map = setNote(map, r.id, item.note);
+      if (item.children?.length) add(r.id, item.children);
+    }
+  };
+  add(parentId, items);
+  return { map, first };
+}
+
 export function toOutline(map: MindMap, id: NodeId = map.rootId): OutlineItem[] {
   return map.nodes[id]!.children.map((c) => {
     const node = map.nodes[c]!;
