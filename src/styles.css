@@ -518,7 +518,7 @@ kbd {
 }
 .toast {
   position: fixed;
-  bottom: 22px;
+  bottom: 54px;
   left: 50%;
   transform: translateX(-50%);
   background: var(--panel);
