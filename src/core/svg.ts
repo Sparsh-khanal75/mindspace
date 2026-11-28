@@ -24,6 +24,7 @@ export function toSVG(map: MindMap, theme: SvgTheme = LIGHT, padding = 48): stri
   out.push(
     `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="${minX - padding} ${minY - padding} ${width} ${height}" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif">`,
     `<title>${esc(map.title)}</title>`,
+    `<defs><linearGradient id="root-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs>`,
     `<rect x="${minX - padding}" y="${minY - padding}" width="${width}" height="${height}" fill="${theme.background}"/>`,
   );
   for (const e of view.edges) {
@@ -39,8 +40,8 @@ export function toSVG(map: MindMap, theme: SvgTheme = LIGHT, padding = 48): stri
   for (const n of Object.values(view.nodes)) {
     const m = n.metrics;
     const isRoot = n.depth === 0;
-    const fill = isRoot ? n.color : theme.nodeFill;
-    const stroke = isRoot ? n.color : n.color;
+    const fill = isRoot ? "url(#root-grad)" : theme.nodeFill;
+    const stroke = isRoot ? "none" : n.color;
     const textColor = isRoot ? theme.rootText : theme.text;
     const weight = isRoot ? 700 : n.depth === 1 ? 600 : 500;
     out.push(

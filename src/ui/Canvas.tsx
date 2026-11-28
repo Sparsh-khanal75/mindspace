@@ -153,6 +153,10 @@ export function Canvas({ ws, snap }: Props) {
         aria-label={`Mind map: ${snap.map.title}`}
       >
         <defs>
+          <linearGradient id="root-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stopColor="#6366f1" />
+            <stop offset="1" stopColor="#14b8a6" />
+          </linearGradient>
           <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor" />
           </marker>
@@ -231,9 +235,9 @@ function NodeView({ ws, snap, view, id, dragging, drop }: { ws: Workspace; snap:
         width={p.width}
         height={p.height}
         rx={isRoot ? 16 : 10}
-        stroke={p.color}
+        stroke={isRoot ? "none" : p.color}
         strokeWidth={p.depth === 1 ? 2 : 1.5}
-        style={isRoot ? { fill: p.color } : undefined}
+        style={isRoot ? { fill: "url(#root-grad)" } : undefined}
       />
       {m.lines.map((line, i) => (
         <text key={i} x={p.width / 2} y={m.padY + m.lineHeight * (i + 0.5)} textAnchor="middle" dominantBaseline="central" fontSize={m.fontSize} fontWeight={weight}>
