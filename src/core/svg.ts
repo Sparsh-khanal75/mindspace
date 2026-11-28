@@ -35,7 +35,7 @@ export function toSVG(map: MindMap, theme: SvgTheme = LIGHT, padding = 48): stri
   for (const l of map.links) {
     const a = view.nodes[l.from];
     const b = view.nodes[l.to];
-    if (a && b) out.push(`<path d="${linkPath(a, b)}" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="6 5"/>`);
+    if (a && b) out.push(`<path d="${linkPath(a, b)}" fill="none" stroke="#14b8a6" stroke-width="2" stroke-dasharray="7 6"/>`);
   }
   for (const n of Object.values(view.nodes)) {
     const m = n.metrics;

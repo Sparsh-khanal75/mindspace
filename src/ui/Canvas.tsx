@@ -206,7 +206,7 @@ function Edges({ view }: { view: Layout }) {
 
 function CrossLinks({ view, snap }: { view: Layout; snap: Snapshot }) {
   return (
-    <g style={{ color: "var(--dim)" }}>
+    <g style={{ color: "var(--accent-2)" }}>
       {snap.map.links.map((l) => {
         const a = view.nodes[l.from];
         const b = view.nodes[l.to];
