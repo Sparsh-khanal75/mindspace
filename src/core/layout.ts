@@ -95,13 +95,28 @@ export function edgePath(parent: PlacedNode, child: PlacedNode): string {
   return `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
 }
 
-/** Curved, slightly arched path for a cross-link between two arbitrary nodes. */
+/**
+ * Curved path for a cross-link between two arbitrary nodes. The curve bows
+ * perpendicular to the straight line, away from the root, so links between
+ * stacked siblings stay visible instead of running along the tree edges.
+ */
 export function linkPath(a: PlacedNode, b: PlacedNode): string {
   const x1 = a.x + a.width / 2;
   const y1 = a.y + a.height / 2;
   const x2 = b.x + b.width / 2;
   const y2 = b.y + b.height / 2;
+  const dx = x2 - x1;
+  const dy = y2 - y1;
+  const dist = Math.hypot(dx, dy) || 1;
+  let nx = -dy / dist;
+  let ny = dx / dist;
   const mx = (x1 + x2) / 2;
-  const my = (y1 + y2) / 2 - Math.max(40, Math.abs(x2 - x1) * 0.25);
-  return `M ${x1} ${y1} Q ${mx} ${my}, ${x2} ${y2}`;
+  const my = (y1 + y2) / 2;
+  // point the bulge away from the root (origin)
+  if (nx * mx + ny * my < 0) {
+    nx = -nx;
+    ny = -ny;
+  }
+  const bow = Math.max(60, dist * 0.35);
+  return `M ${x1} ${y1} Q ${mx + nx * bow} ${my + ny * bow}, ${x2} ${y2}`;
 }

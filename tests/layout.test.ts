@@ -94,3 +94,12 @@ describe("layout", () => {
     expect(linkPath(view.nodes[e.from]!, view.nodes[e.to]!)).toMatch(/^M .* Q /);
   });
 });
+
+describe("cross-link path", () => {
+  it("bows away from the root so stacked nodes get a visible curve", () => {
+    const a = { id: "a", x: 200, y: 0, width: 100, height: 30, depth: 2, side: "right" as const, color: "#000" };
+    const b = { ...a, id: "b", y: 120 };
+    const [, , , cx] = linkPath(a, b).match(/M ([-\d.]+) ([-\d.]+) Q ([-\d.]+)/)!.map(Number);
+    expect(cx).toBeGreaterThan(250 + 50); // control point pushed outward (to the right)
+  });
+});
