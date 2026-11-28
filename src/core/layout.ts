@@ -117,6 +117,8 @@ export function linkPath(a: PlacedNode, b: PlacedNode): string {
     nx = -nx;
     ny = -ny;
   }
-  const bow = Math.max(60, dist * 0.35);
+  // A quadratic curve peaks at half the control offset, so bowing by more than the
+  // node width keeps the link clear of the boxes it connects.
+  const bow = Math.max(dist * 0.35, Math.max(a.width, b.width) + 40);
   return `M ${x1} ${y1} Q ${mx + nx * bow} ${my + ny * bow}, ${x2} ${y2}`;
 }
