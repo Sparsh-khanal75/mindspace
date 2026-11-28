@@ -21,7 +21,8 @@ import {
   toggleCollapse,
   updateText,
 } from "../core/map";
-import { fromMarkdown, toMarkdown } from "../core/markdown";
+import { fromMarkdown, pastedItems, toMarkdown } from "../core/markdown";
+import { addOutline } from "../core/outline";
 import { reveal } from "../core/search";
 import { fromJSON, ImportError, toJSON } from "../core/serialize";
 import { MapRepository, MemoryStore, type MapSummary } from "../core/storage";
@@ -262,6 +263,24 @@ export class Workspace {
 
   removeLink(linkId: string) {
     this.apply((m) => removeLink(m, linkId));
+  }
+
+  /** Paste text or a Markdown outline as branches under the selected node. */
+  paste(text: string): number {
+    const items = pastedItems(text);
+    if (!items.length) return 0;
+    const parent = this.state.selected;
+    let first: NodeId | null = null;
+    const before = Object.keys(this.map.nodes).length;
+    this.apply((m) => {
+      const r = addOutline(m, parent, items);
+      first = r.first;
+      return r.map;
+    });
+    const added = Object.keys(this.map.nodes).length - before;
+    if (first) this.set({ selected: first, focusRequest: this.focus(first) });
+    this.notify(`Pasted ${added} node${added === 1 ? "" : "s"}`);
+    return added;
   }
 
   undo() {

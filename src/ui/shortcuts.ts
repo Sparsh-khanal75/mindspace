@@ -36,6 +36,7 @@ export const SHORTCUTS: Shortcut[] = [
   { keys: "← ↑ → ↓", label: "Move selection", match: (e) => /^Arrow/.test(e.key) && !e.altKey && !mod(e), run: () => undefined },
   { keys: "Alt + ↑ / ↓", label: "Reorder among siblings", match: (e) => e.altKey && (e.key === "ArrowUp" || e.key === "ArrowDown"), run: () => undefined },
   { keys: ".", label: "Collapse / expand branch", match: key("."), run: (ws) => ws.toggleCollapse() },
+  { keys: "Ctrl + V", label: "Paste text or a Markdown outline as branches", match: () => false, run: () => undefined },
   { keys: "L", label: "Link to another node", match: key("l"), run: (ws) => ws.startLink() },
   { keys: "Ctrl + Z", label: "Undo", match: key("z", { mod: true, shift: false }), run: (ws) => ws.undo() },
   { keys: "Ctrl + Shift + Z / Ctrl + Y", label: "Redo", match: (e) => key("z", { mod: true, shift: true })(e) || key("y", { mod: true })(e), run: (ws) => ws.redo() },

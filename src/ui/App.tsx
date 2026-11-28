@@ -40,6 +40,18 @@ export function App({ ws }: { ws: Workspace }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [ws, searchOpen, helpOpen]);
 
+  // Paste text or a Markdown outline onto the canvas to create branches.
+  useEffect(() => {
+    const onPaste = (e: ClipboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (searchOpen || helpOpen || (target && /^(INPUT|TEXTAREA)$/.test(target.tagName))) return;
+      const text = e.clipboardData?.getData("text/plain");
+      if (text && ws.paste(text)) e.preventDefault();
+    };
+    window.addEventListener("paste", onPaste);
+    return () => window.removeEventListener("paste", onPaste);
+  }, [ws, searchOpen, helpOpen]);
+
   return (
     <div className="app">
       <Toolbar ws={ws} snap={snap} onSearch={() => setSearchOpen(true)} onHelp={() => setHelpOpen(true)} />

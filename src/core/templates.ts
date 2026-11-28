@@ -115,7 +115,7 @@ export const WELCOME = (): MindMap =>
       o("Organise", ["Drag a node onto another to move it", "Alt + ↑/↓ reorders", "Click the dot to collapse"]),
       o("Connect", ["L links two related ideas", "Notes live in the side panel"]),
       o("Find", ["Ctrl + K searches text and notes", "Arrow keys walk the map"]),
-      o("Share", ["Export Markdown, JSON, SVG or PNG", "Import Markdown outlines"]),
+      o("Share", ["Export Markdown, JSON, SVG or PNG", "Import or paste Markdown outlines"]),
       o("Private by default", ["Saved in your browser", "No account, no server"]),
     ],
     "Press ? at any time to see every keyboard shortcut.",
