@@ -124,3 +124,15 @@ describe("Workspace", () => {
     off();
   });
 });
+
+describe("Workspace paste", () => {
+  it("pastes an outline under the selection as one undo step", () => {
+    const ws = make();
+    expect(ws.paste("- Recon\n  - OSINT\n- Exploit")).toBe(3);
+    expect(Object.keys(ws.map.nodes)).toHaveLength(4);
+    expect(ws.getSnapshot().toast?.text).toBe("Pasted 3 nodes");
+    ws.undo();
+    expect(Object.keys(ws.map.nodes)).toHaveLength(1);
+    expect(ws.paste("  ")).toBe(0);
+  });
+});

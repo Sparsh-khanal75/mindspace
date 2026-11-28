@@ -99,3 +99,25 @@ describe("json", () => {
     expect(map.links).toHaveLength(1);
   });
 });
+
+describe("paste", () => {
+  it("turns plain lines into sibling items", async () => {
+    const { pastedItems } = await import("../src/core/markdown");
+    expect(pastedItems("alpha\n\n beta \ngamma")).toEqual([{ text: "alpha" }, { text: "beta" }, { text: "gamma" }]);
+    expect(pastedItems("   ")).toEqual([]);
+  });
+
+  it("keeps Markdown structure and nests a heading over its bullets", async () => {
+    const { pastedItems } = await import("../src/core/markdown");
+    expect(pastedItems("- a\n  - b\n- c")).toEqual([{ text: "a", children: [{ text: "b" }] }, { text: "c" }]);
+    expect(pastedItems("# Plan\n- one\n- two")).toEqual([{ text: "Plan", children: [{ text: "one" }, { text: "two" }] }]);
+  });
+
+  it("adds pasted items under a node", async () => {
+    const { addOutline } = await import("../src/core/outline");
+    const map = createMap("Root");
+    const r = addOutline(map, map.rootId, [{ text: "x", children: [{ text: "y" }] }, { text: "z" }]);
+    expect(nodeCount(r.map)).toBe(4);
+    expect(r.map.nodes[r.first!]!.text).toBe("x");
+  });
+});
