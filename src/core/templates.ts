@@ -101,3 +101,22 @@ export const TEMPLATES: Template[] = [
 export function templateById(id: string): Template | undefined {
   return TEMPLATES.find((t) => t.id === id);
 }
+
+/** Shown on first launch: a map that explains the app by being one. */
+export const WELCOME = (): MindMap =>
+  fromOutline(
+    "Welcome to mindspace",
+    [
+      o("Capture", [
+        o("Tab adds a child", [], "Start typing right away; Enter saves."),
+        "Enter adds a sibling",
+        "F2 or double-click to edit",
+      ]),
+      o("Organise", ["Drag a node onto another to move it", "Alt + ↑/↓ reorders", "Click the dot to collapse"]),
+      o("Connect", ["L links two related ideas", "Notes live in the side panel"]),
+      o("Find", ["Ctrl + K searches text and notes", "Arrow keys walk the map"]),
+      o("Share", ["Export Markdown, JSON, SVG or PNG", "Import Markdown outlines"]),
+      o("Private by default", ["Saved in your browser", "No account, no server"]),
+    ],
+    "Press ? at any time to see every keyboard shortcut.",
+  );
