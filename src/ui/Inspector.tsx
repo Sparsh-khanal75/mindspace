@@ -120,11 +120,11 @@ export function Inspector({ ws, snap }: { ws: Workspace; snap: Snapshot }) {
         </div>
         <div className="stat">
           <b>{snap.map.links.length}</b>
-          <span>cross-links</span>
+          <span>{snap.map.links.length === 1 ? "cross-link" : "cross-links"}</span>
         </div>
         <div className="stat">
           <b>{maxDepth}</b>
-          <span>levels deep</span>
+          <span>{maxDepth === 1 ? "level deep" : "levels deep"}</span>
         </div>
       </div>
     </aside>
