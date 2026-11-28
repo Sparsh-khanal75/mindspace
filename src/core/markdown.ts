@@ -41,9 +41,21 @@ interface Frame {
  * H2..H6 headings and indented bullets become nested nodes; `>` lines are notes.
  */
 export function fromMarkdown(source: string, fallbackTitle = "Imported map"): MindMap {
+  const parsed = parseOutline(source);
+  return fromOutline(parsed.title || fallbackTitle, parsed.items, parsed.rootNote);
+}
+
+export interface ParsedOutline {
+  title: string;
+  rootNote?: string;
+  items: OutlineItem[];
+}
+
+/** Parse Markdown into a title, an optional root note and nested items. */
+export function parseOutline(source: string): ParsedOutline {
   const lines = source.replace(/\r\n?/g, "\n").replace(/\t/g, "  ").split("\n");
   let title = "";
-  let rootNote: string[] = [];
+  const rootNote: string[] = [];
   const top: OutlineItem[] = [];
   const stack: Frame[] = [];
   let headingLevel = 0; // nesting contributed by the most recent heading
@@ -87,7 +99,27 @@ export function fromMarkdown(source: string, fallbackTitle = "Imported map"): Mi
     }
     if (!title && !top.length) title = clean(raw);
   }
-  return fromOutline(title || fallbackTitle, top, rootNote.join("\n") || undefined);
+  return { title, items: top, ...(rootNote.length ? { rootNote: rootNote.join("\n") } : {}) };
+}
+
+/**
+ * Turn pasted text into outline items: Markdown outlines keep their structure,
+ * plain text becomes one item per non-empty line.
+ */
+export function pastedItems(text: string, limit = 500): OutlineItem[] {
+  const trimmed = text.trim();
+  if (!trimmed) return [];
+  const structured = trimmed.split("\n").some((l) => BULLET.test(l) || HEADING.test(l));
+  if (!structured) {
+    return trimmed
+      .split(/\n+/)
+      .map((l) => l.trim())
+      .filter(Boolean)
+      .slice(0, limit)
+      .map((t) => ({ text: t.slice(0, 300) }));
+  }
+  const parsed = parseOutline(trimmed);
+  return parsed.title ? [{ text: parsed.title, ...(parsed.items.length ? { children: parsed.items } : {}) }] : parsed.items;
 }
 
 /** Strip inline Markdown emphasis/links so node labels stay readable. */
