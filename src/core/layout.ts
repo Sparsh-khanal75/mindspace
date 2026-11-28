@@ -7,7 +7,7 @@ import { effectiveColor } from "./colors";
 import { measure, type NodeMetrics } from "./measure";
 import type { MindMap, NodeId, PlacedNode, Side } from "./types";
 
-export const H_GAP = 64;
+export const H_GAP = 50;
 export const V_GAP = 14;
 
 export interface Layout {
