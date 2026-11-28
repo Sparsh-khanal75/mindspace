@@ -78,6 +78,20 @@ export function Sidebar({ ws, snap }: { ws: Workspace; snap: Snapshot }) {
           <button className="chip-btn" onClick={exportPng}>
             PNG
           </button>
+          <button
+            className="chip-btn"
+            title="Copy the map as a Markdown outline"
+            onClick={async () => {
+              try {
+                await navigator.clipboard.writeText(ws.exportMarkdown());
+                ws.notify("Outline copied to clipboard");
+              } catch {
+                ws.notify("Clipboard blocked — use the Markdown export");
+              }
+            }}
+          >
+            Copy outline
+          </button>
         </div>
       </div>
 
